@@ -1253,84 +1253,304 @@ MonoBehaviour:
       firstName: "\u041F\u0435\u0442\u044F"
       surname: "\u041E\u0440\u043B\u043E\u0432"
       group: "\u041A\u043B\u0443\u0431\u043D\u0438\u0447\u043A\u0430"
-      portrait: "\u0440\u044B\u0436\u0438\u0439"
-      costume: "\u041F\u0438\u0440\u0430\u0442"
+      portrait: "\u0420\u0443\u0441\u044B\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u0437\u0435\u043B\u0451\u043D\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
+      costume: "\u0417\u0430\u044F\u0446"
       poem: "Зима"
       stanza: "\u0411\u0435\u043B\u044B\u0439 \u0441\u043D\u0435\u0433 \u0443\u043A\u0440\u044B\u043B
         \u0434\u043E\u043C\u0430"
     normal:
-      sprite: {fileID: -1555898629500579585}
-      outfit: "\u041F\u0438\u0440\u0430\u0442"
-      parts: 16
+      sprite: {fileID: 472795032, guid: a7edb7247a3554250a2e988608c3611c, type: 3}
+      outfit: "\u0417\u0430\u044F\u0446"
+      parts: 3
       shoes: 1
       hasShoeBag: 0
-      appearance: "\u0440\u044B\u0436\u0438\u0439"
+      appearance: "\u0420\u0443\u0441\u044B\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u0437\u0435\u043B\u0451\u043D\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
     alternatives:
-    - sprite: {fileID: -546012809594042919}
-      outfit: "\u041F\u0438\u0440\u0430\u0442"
-      parts: 16
+    - sprite: {fileID: -647500862, guid: f6ca8afc6a4454e1db443f7b8eb5d3f5, type: 3}
+      outfit: "\u0417\u0430\u044F\u0446"
+      parts: 3
+      shoes: 0
+      hasShoeBag: 1
+      appearance: "\u0420\u0443\u0441\u044B\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u0437\u0435\u043B\u0451\u043D\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
+    - sprite: {fileID: -894916854, guid: 10793964c3e1a43bdbfb498a4842ab38, type: 3}
+      outfit: "\u0417\u0430\u044F\u0446"
+      parts: 3
       shoes: 0
       hasShoeBag: 0
-      appearance: "\u0440\u044B\u0436\u0438\u0439"
+      appearance: "\u0420\u0443\u0441\u044B\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u0437\u0435\u043B\u0451\u043D\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
   - record:
       age: 6
       firstName: "\u0410\u043D\u044F"
       surname: "\u0411\u0435\u043B\u043E\u0432\u0430"
       group: "\u041C\u0430\u0448\u0438\u043D\u043A\u0430"
-      portrait: "\u0440\u0443\u0441\u0430\u044F"
-      costume: "\u0422\u0438\u0433\u0440"
-      poem: "Метель"
+      portrait: "\u0420\u044B\u0436\u0438\u0435 \u043A\u043E\u0441\u0438\u0447\u043A\u0438,
+        \u0433\u043E\u043B\u0443\u0431\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
+      costume: "\u0421\u043D\u0435\u0436\u0438\u043D\u043A\u0430"
+      poem: "\u041C\u0435\u0442\u0435\u043B\u044C"
       stanza: "\u0412\u0435\u0442\u043A\u0438 \u0433\u043D\u0443\u0442\u0441\u044F
         \u043E\u0442 \u0441\u043D\u0435\u0436\u043A\u0430"
     normal:
-      sprite: {fileID: -8347705093774155217}
-      outfit: "\u0422\u0438\u0433\u0440"
-      parts: 15
+      sprite: {fileID: 738279759, guid: a7edb7247a3554250a2e988608c3611c, type: 3}
+      outfit: "\u0421\u043D\u0435\u0436\u0438\u043D\u043A\u0430"
+      parts: 256
       shoes: 1
       hasShoeBag: 0
-      appearance: "\u0440\u0443\u0441\u0430\u044F"
+      appearance: "\u0420\u044B\u0436\u0438\u0435 \u043A\u043E\u0441\u0438\u0447\u043A\u0438,
+        \u0433\u043E\u043B\u0443\u0431\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
     alternatives:
-    - sprite: {fileID: 433885821950181120}
-      outfit: "\u0422\u0438\u0433\u0440"
-      parts: 15
+    - sprite: {fileID: -1062468237, guid: f6ca8afc6a4454e1db443f7b8eb5d3f5, type: 3}
+      outfit: "\u0421\u043D\u0435\u0436\u0438\u043D\u043A\u0430"
+      parts: 256
       shoes: 0
       hasShoeBag: 1
-      appearance: "\u0440\u0443\u0441\u0430\u044F"
+      appearance: "\u0420\u044B\u0436\u0438\u0435 \u043A\u043E\u0441\u0438\u0447\u043A\u0438,
+        \u0433\u043E\u043B\u0443\u0431\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
+    - sprite: {fileID: 1683799489, guid: 10793964c3e1a43bdbfb498a4842ab38, type: 3}
+      outfit: "\u0421\u043D\u0435\u0436\u0438\u043D\u043A\u0430"
+      parts: 256
+      shoes: 0
+      hasShoeBag: 0
+      appearance: "\u0420\u044B\u0436\u0438\u0435 \u043A\u043E\u0441\u0438\u0447\u043A\u0438,
+        \u0433\u043E\u043B\u0443\u0431\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
   - record:
       age: 6
       firstName: "\u041C\u0438\u0448\u0430"
       surname: "\u0417\u0438\u043C\u0438\u043D"
       group: "\u041C\u0430\u0448\u0438\u043D\u043A\u0430"
-      portrait: "\u0431\u0440\u044E\u043D\u0435\u0442"
-      costume: "\u0417\u0430\u044F\u0446"
-      poem: "На катке"
+      portrait: "\u041A\u0432\u0430\u0434\u0440\u0430\u0442\u043D\u0430\u044F \u0436\u0451\u043B\u0442\u0430\u044F
+        \u043C\u0430\u0441\u043A\u0430"
+      costume: "\u0421\u043F\u0430\u043D\u0447-\u0411\u043E\u0431"
+      poem: "\u041D\u0430 \u043A\u0430\u0442\u043A\u0435"
       stanza: "\u041D\u0430 \u043A\u0430\u0442\u043A\u0435 \u0437\u0432\u0435\u043D\u044F\u0442
         \u043A\u043E\u043D\u044C\u043A\u0438"
     normal:
-      sprite: {fileID: 5666688178634608562}
-      outfit: "\u0417\u0430\u044F\u0446"
-      parts: 3
+      sprite: {fileID: 1685641296, guid: a7edb7247a3554250a2e988608c3611c, type: 3}
+      outfit: "\u0421\u043F\u0430\u043D\u0447-\u0411\u043E\u0431"
+      parts: 512
       shoes: 1
       hasShoeBag: 0
-      appearance: "\u0431\u0440\u044E\u043D\u0435\u0442"
+      appearance: "\u041A\u0432\u0430\u0434\u0440\u0430\u0442\u043D\u0430\u044F \u0436\u0451\u043B\u0442\u0430\u044F
+        \u043C\u0430\u0441\u043A\u0430"
     alternatives:
-    - sprite: {fileID: -4374068332901647204}
-      outfit: "\u0417\u0430\u044F\u0446"
-      parts: 1
-      shoes: 1
-      hasShoeBag: 0
-      appearance: "\u0431\u0440\u044E\u043D\u0435\u0442"
-    - sprite: {fileID: -7250176881618215684}
-      outfit: "\u0417\u0430\u044F\u0446"
-      parts: 3
+    - sprite: {fileID: -1667778522, guid: f6ca8afc6a4454e1db443f7b8eb5d3f5, type: 3}
+      outfit: "\u0421\u043F\u0430\u043D\u0447-\u0411\u043E\u0431"
+      parts: 512
       shoes: 0
       hasShoeBag: 1
-      appearance: "\u0431\u0440\u044E\u043D\u0435\u0442"
+      appearance: "\u041A\u0432\u0430\u0434\u0440\u0430\u0442\u043D\u0430\u044F \u0436\u0451\u043B\u0442\u0430\u044F
+        \u043C\u0430\u0441\u043A\u0430"
+    - sprite: {fileID: -123812866, guid: 10793964c3e1a43bdbfb498a4842ab38, type: 3}
+      outfit: "\u0421\u043F\u0430\u043D\u0447-\u0411\u043E\u0431"
+      parts: 512
+      shoes: 0
+      hasShoeBag: 0
+      appearance: "\u041A\u0432\u0430\u0434\u0440\u0430\u0442\u043D\u0430\u044F \u0436\u0451\u043B\u0442\u0430\u044F
+        \u043C\u0430\u0441\u043A\u0430"
+  - record:
+      age: 5
+      firstName: "\u041B\u0438\u0437\u0430"
+      surname: "\u0420\u044B\u0436\u043E\u0432\u0430"
+      group: "\u041A\u043B\u0443\u0431\u043D\u0438\u0447\u043A\u0430"
+      portrait: "\u0420\u044B\u0436\u0438\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u0437\u0435\u043B\u0451\u043D\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
+      costume: "\u041B\u0438\u0441\u0438\u0447\u043A\u0430"
+      poem: "\u041B\u0438\u0441\u0438\u0447\u043A\u0430"
+      stanza: "\u0417\u0430\u043C\u0435\u043B\u0430 \u043B\u0438\u0441\u0430 \u0441\u043B\u0435\u0434\u044B"
+    normal:
+      sprite: {fileID: -1347822283, guid: a7edb7247a3554250a2e988608c3611c, type: 3}
+      outfit: "\u041B\u0438\u0441\u0438\u0447\u043A\u0430"
+      parts: 67
+      shoes: 1
+      hasShoeBag: 0
+      appearance: "\u0420\u044B\u0436\u0438\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u0437\u0435\u043B\u0451\u043D\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
+    alternatives:
+    - sprite: {fileID: 1210566722, guid: f6ca8afc6a4454e1db443f7b8eb5d3f5, type: 3}
+      outfit: "\u041B\u0438\u0441\u0438\u0447\u043A\u0430"
+      parts: 67
+      shoes: 0
+      hasShoeBag: 1
+      appearance: "\u0420\u044B\u0436\u0438\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u0437\u0435\u043B\u0451\u043D\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
+    - sprite: {fileID: 198373545, guid: 10793964c3e1a43bdbfb498a4842ab38, type: 3}
+      outfit: "\u041B\u0438\u0441\u0438\u0447\u043A\u0430"
+      parts: 67
+      shoes: 0
+      hasShoeBag: 0
+      appearance: "\u0420\u044B\u0436\u0438\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u0437\u0435\u043B\u0451\u043D\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
+  - record:
+      age: 5
+      firstName: "\u0412\u0430\u043D\u044F"
+      surname: "\u0421\u043E\u043A\u043E\u043B\u043E\u0432"
+      group: "\u041C\u0430\u0448\u0438\u043D\u043A\u0430"
+      portrait: "\u0421\u0432\u0435\u0442\u043B\u044B\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u0433\u043E\u043B\u0443\u0431\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
+      costume: "\u0412\u043E\u043B\u043A"
+      poem: "\u0421\u043D\u0435\u0436\u043A\u0438"
+      stanza: "\u042F \u0441\u043B\u0435\u043F\u0438\u043B \u0431\u043E\u043B\u044C\u0448\u043E\u0439
+        \u0441\u043D\u0435\u0436\u043E\u043A"
+    normal:
+      sprite: {fileID: 862965182, guid: a7edb7247a3554250a2e988608c3611c, type: 3}
+      outfit: "\u0412\u043E\u043B\u043A"
+      parts: 11
+      shoes: 1
+      hasShoeBag: 0
+      appearance: "\u0421\u0432\u0435\u0442\u043B\u044B\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u0433\u043E\u043B\u0443\u0431\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
+    alternatives:
+    - sprite: {fileID: -579805799, guid: f6ca8afc6a4454e1db443f7b8eb5d3f5, type: 3}
+      outfit: "\u0412\u043E\u043B\u043A"
+      parts: 11
+      shoes: 0
+      hasShoeBag: 1
+      appearance: "\u0421\u0432\u0435\u0442\u043B\u044B\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u0433\u043E\u043B\u0443\u0431\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
+    - sprite: {fileID: -530652151, guid: 10793964c3e1a43bdbfb498a4842ab38, type: 3}
+      outfit: "\u0412\u043E\u043B\u043A"
+      parts: 11
+      shoes: 0
+      hasShoeBag: 0
+      appearance: "\u0421\u0432\u0435\u0442\u043B\u044B\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u0433\u043E\u043B\u0443\u0431\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
+  - record:
+      age: 6
+      firstName: "\u041A\u043E\u0441\u0442\u044F"
+      surname: "\u0422\u0438\u0445\u043E\u043D\u043E\u0432"
+      group: "\u041A\u043B\u0443\u0431\u043D\u0438\u0447\u043A\u0430"
+      portrait: "\u0422\u0451\u043C\u043D\u044B\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u043A\u0430\u0440\u0438\u0435 \u0433\u043B\u0430\u0437\u0430"
+      costume: "\u0422\u0438\u0433\u0440"
+      poem: "\u0401\u043B\u043A\u0430"
+      stanza: "\u0417\u0430\u0441\u0438\u044F\u043B\u0430 \u043D\u0430\u0448\u0430
+        \u0451\u043B\u043A\u0430"
+    normal:
+      sprite: {fileID: 2012272477, guid: a7edb7247a3554250a2e988608c3611c, type: 3}
+      outfit: "\u0422\u0438\u0433\u0440"
+      parts: 15
+      shoes: 1
+      hasShoeBag: 0
+      appearance: "\u0422\u0451\u043C\u043D\u044B\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u043A\u0430\u0440\u0438\u0435 \u0433\u043B\u0430\u0437\u0430"
+    alternatives:
+    - sprite: {fileID: -2088863487, guid: f6ca8afc6a4454e1db443f7b8eb5d3f5, type: 3}
+      outfit: "\u0422\u0438\u0433\u0440"
+      parts: 15
+      shoes: 0
+      hasShoeBag: 1
+      appearance: "\u0422\u0451\u043C\u043D\u044B\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u043A\u0430\u0440\u0438\u0435 \u0433\u043B\u0430\u0437\u0430"
+    - sprite: {fileID: -110231205, guid: 10793964c3e1a43bdbfb498a4842ab38, type: 3}
+      outfit: "\u0422\u0438\u0433\u0440"
+      parts: 15
+      shoes: 0
+      hasShoeBag: 0
+      appearance: "\u0422\u0451\u043C\u043D\u044B\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u043A\u0430\u0440\u0438\u0435 \u0433\u043B\u0430\u0437\u0430"
+    - sprite: {fileID: -1954163447, guid: a7edb7247a3554250a2e988608c3611c, type: 3}
+      outfit: "\u0422\u0438\u0433\u0440"
+      parts: 47
+      shoes: 1
+      hasShoeBag: 0
+      appearance: "\u0422\u0451\u043C\u043D\u044B\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u043A\u0430\u0440\u0438\u0435 \u0433\u043B\u0430\u0437\u0430"
+  - record:
+      age: 5
+      firstName: "\u0421\u043E\u043D\u044F"
+      surname: "\u041C\u043E\u0440\u043E\u0437\u043E\u0432\u0430"
+      group: "\u041A\u043B\u0443\u0431\u043D\u0438\u0447\u043A\u0430"
+      portrait: "\u041A\u0430\u0448\u0442\u0430\u043D\u043E\u0432\u044B\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u0437\u0435\u043B\u0451\u043D\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
+      costume: "\u0412\u043E\u043B\u043A"
+      poem: "\u0418\u043D\u0435\u0439"
+      stanza: "\u0418\u043D\u0435\u0439 \u043B\u0451\u0433 \u043D\u0430 \u043A\u0440\u0430\u0439
+        \u043E\u043A\u043D\u0430"
+    normal:
+      sprite: {fileID: 1719441901, guid: a7edb7247a3554250a2e988608c3611c, type: 3}
+      outfit: "\u0412\u043E\u043B\u043A"
+      parts: 11
+      shoes: 1
+      hasShoeBag: 0
+      appearance: "\u041A\u0430\u0448\u0442\u0430\u043D\u043E\u0432\u044B\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u0437\u0435\u043B\u0451\u043D\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
+    alternatives:
+    - sprite: {fileID: 550918048, guid: f6ca8afc6a4454e1db443f7b8eb5d3f5, type: 3}
+      outfit: "\u0412\u043E\u043B\u043A"
+      parts: 11
+      shoes: 0
+      hasShoeBag: 1
+      appearance: "\u041A\u0430\u0448\u0442\u0430\u043D\u043E\u0432\u044B\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u0437\u0435\u043B\u0451\u043D\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
+    - sprite: {fileID: 443565355, guid: 10793964c3e1a43bdbfb498a4842ab38, type: 3}
+      outfit: "\u0412\u043E\u043B\u043A"
+      parts: 11
+      shoes: 0
+      hasShoeBag: 0
+      appearance: "\u041A\u0430\u0448\u0442\u0430\u043D\u043E\u0432\u044B\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u0437\u0435\u043B\u0451\u043D\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
+    - sprite: {fileID: 1314421709, guid: a7edb7247a3554250a2e988608c3611c, type: 3}
+      outfit: "\u0412\u043E\u043B\u043A"
+      parts: 75
+      shoes: 1
+      hasShoeBag: 0
+      appearance: "\u041A\u0430\u0448\u0442\u0430\u043D\u043E\u0432\u044B\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u0437\u0435\u043B\u0451\u043D\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
+  - record:
+      age: 4
+      firstName: "\u041A\u043E\u043B\u044F"
+      surname: "\u041F\u0430\u0432\u043B\u043E\u0432"
+      group: "\u041A\u043B\u0443\u0431\u043D\u0438\u0447\u043A\u0430"
+      portrait: "\u0421\u0432\u0435\u0442\u043B\u044B\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u0433\u043E\u043B\u0443\u0431\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
+      costume: "\u0425\u0440\u044E\u0448\u043A\u0430"
+      poem: "\u0421\u0430\u043D\u043A\u0438"
+      stanza: "\u0421 \u0433\u043E\u0440\u043A\u0438 \u0441\u0430\u043D\u043A\u0438
+        \u043F\u043E\u043B\u0435\u0442\u0435\u043B\u0438"
+    normal:
+      sprite: {fileID: 746375588, guid: a7edb7247a3554250a2e988608c3611c, type: 3}
+      outfit: "\u0425\u0440\u044E\u0448\u043A\u0430"
+      parts: 131
+      shoes: 1
+      hasShoeBag: 0
+      appearance: "\u0421\u0432\u0435\u0442\u043B\u044B\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u0433\u043E\u043B\u0443\u0431\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
+    alternatives:
+    - sprite: {fileID: 29249741, guid: f6ca8afc6a4454e1db443f7b8eb5d3f5, type: 3}
+      outfit: "\u0425\u0440\u044E\u0448\u043A\u0430"
+      parts: 131
+      shoes: 0
+      hasShoeBag: 1
+      appearance: "\u0421\u0432\u0435\u0442\u043B\u044B\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u0433\u043E\u043B\u0443\u0431\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
+    - sprite: {fileID: 2010844018, guid: 10793964c3e1a43bdbfb498a4842ab38, type: 3}
+      outfit: "\u0425\u0440\u044E\u0448\u043A\u0430"
+      parts: 131
+      shoes: 0
+      hasShoeBag: 0
+      appearance: "\u0421\u0432\u0435\u0442\u043B\u044B\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u0433\u043E\u043B\u0443\u0431\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
+    - sprite: {fileID: 390982071, guid: a7edb7247a3554250a2e988608c3611c, type: 3}
+      outfit: "\u0425\u0440\u044E\u0448\u043A\u0430"
+      parts: 3
+      shoes: 1
+      hasShoeBag: 0
+      appearance: "\u0421\u0432\u0435\u0442\u043B\u044B\u0435 \u0432\u043E\u043B\u043E\u0441\u044B,
+        \u0433\u043E\u043B\u0443\u0431\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
   alternateChance: 0.5
   wrongVerseChance: 0.2
   pocketChance: 0.5
   dailyLimit: 2
   shuffle: 1
+  animalCostumes:
+  - "\u0417\u0430\u044F\u0446"
+  - "\u0422\u0438\u0433\u0440"
+  - "\u041B\u0438\u0441\u0438\u0447\u043A\u0430"
+  - "\u0412\u043E\u043B\u043A"
+  - "\u0425\u0440\u044E\u0448\u043A\u0430"
 --- !u!213 &433885821950181120
 Sprite:
   m_ObjectHideFlags: 0

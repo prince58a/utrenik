@@ -10,7 +10,11 @@ public class ChildRecord
 }
 
 [Flags]
-public enum Parts { Нет = 0, Уши = 1, Хвост = 2, Полоски = 4, Когти = 8, Треуголка = 16 }
+public enum Parts
+{
+    Нет = 0, Уши = 1, Хвост = 2, Полоски = 4, Когти = 8, Треуголка = 16,
+    ЗаячьиУши = 32, ЛисийХвост = 64, Пятачок = 128, Корона = 256, Маска = 512
+}
 public enum Shoes { Уличная, Тапочки, Носки }
 public class Admission
 {
@@ -19,7 +23,18 @@ public class Admission
     public string[] allowedGroups = { "Клубничка", "Машинка" };
     public string[] returnGroups = { "Клубничка" };
     public bool requireTail;
-    public static Parts Required(string costume) => costume=="Пират" ? Parts.Треуголка : costume == "Заяц" ? Parts.Уши | Parts.Хвост : Parts.Уши | Parts.Хвост | Parts.Полоски | Parts.Когти;
+    public static Parts Required(string costume) => costume switch
+    {
+        "Пират" => Parts.Треуголка,
+        "Заяц" => Parts.Уши | Parts.Хвост,
+        "Снежинка" => Parts.Корона,
+        "Спанч-Боб" => Parts.Маска,
+        "Лисичка" => Parts.Уши | Parts.Хвост | Parts.ЛисийХвост,
+        "Волк" => Parts.Уши | Parts.Хвост | Parts.Когти,
+        "Хрюшка" => Parts.Уши | Parts.Хвост | Parts.Пятачок,
+        "Тигр" => Parts.Уши | Parts.Хвост | Parts.Полоски | Parts.Когти,
+        _ => Parts.Уши | Parts.Хвост | Parts.Полоски | Parts.Когти
+    };
 
     public Admission(int count)
     {
