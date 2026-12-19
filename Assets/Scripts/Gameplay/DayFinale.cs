@@ -46,6 +46,9 @@ public class DayFinale : MonoBehaviour
         results.SetActive(!playing);
         skip.gameObject.SetActive(playing);
         if (!playing) return;
+        if (video.audioOutputMode == VideoAudioOutputMode.Direct && video.canSetDirectAudioVolume)
+            for (ushort track = 0; track < video.controlledAudioTrackCount; track++)
+                video.SetDirectAudioVolume(track, GameSettings.Volume);
         video.loopPointReached += p => EndVideo();
         video.errorReceived += (p, message) => { Debug.LogWarning(message); EndVideo(); };
         video.Play();
