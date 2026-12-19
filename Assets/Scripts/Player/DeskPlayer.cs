@@ -24,6 +24,8 @@ public sealed class DeskPlayer : MonoBehaviour
     public bool Captured => Cursor.lockState == CursorLockMode.Locked;
 
     CharacterController motor;
+    float mouseSpeed;
+    bool invertY;
     float pitch, yaw, fall;
     bool dragging;
     int focusedVisit = -1;
@@ -36,6 +38,8 @@ public sealed class DeskPlayer : MonoBehaviour
     void Awake()
     {
         motor = GetComponent<CharacterController>();
+        mouseSpeed = GameSettings.MouseSpeed;
+        invertY = GameSettings.InvertY;
         if (!queue || !queue.view || !queue.lookPoint || !body || !body.GetComponent<MeshRenderer>())
         {
             Debug.LogError("Проверьте ссылки на камеру, капсулу и место игрока.", this);
@@ -102,8 +106,10 @@ public sealed class DeskPlayer : MonoBehaviour
 
     void ReadMouse()
     {
-        yaw += Input.GetAxisRaw("Mouse X") * sensitivity;
-        pitch = Mathf.Clamp(pitch - Input.GetAxisRaw("Mouse Y") * sensitivity, -78, 78);
+        float speed = sensitivity * mouseSpeed;
+        yaw += Input.GetAxisRaw("Mouse X") * speed;
+        float vertical = Input.GetAxisRaw("Mouse Y") * speed;
+        pitch = Mathf.Clamp(pitch + (invertY ? vertical : -vertical), -78, 78);
         transform.rotation = Quaternion.Euler(0, yaw, 0);
     }
 
