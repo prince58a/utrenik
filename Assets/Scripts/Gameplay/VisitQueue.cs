@@ -5,6 +5,10 @@ public class VisitQueue : MonoBehaviour
     [Header("Сцена")]
     public GameObject room;
     public Classroom hall;
+    [Header("Вступление")]
+    public bool showOpening = true;
+    [Tooltip("Префаб заведующей с опорой у ног. Если пусто, используется квадрат.")]
+    public GameObject directorPrefab;
     public DeskPlayer player;
     public Camera view;
     public Transform lookPoint;
@@ -31,7 +35,7 @@ public class VisitQueue : MonoBehaviour
     public bool Transitioning => transition>0 && transition<1;
     public void AdvanceRoom(float dt)
     {
-        if(State!=Phase.Done || Clock.Lost || decisions.Count==0 || transition>=1) return;
+        if(State!=Phase.Done || hall.Entering || Clock.Lost || decisions.Count==0 || transition>=1) return;
         if(transition==0){
             player.EndShift();
             DayFinale.CompletedDay=Today;
@@ -63,6 +67,7 @@ public class VisitQueue : MonoBehaviour
 
     public void Tick(float dt)
     {
+        hall.Tick(dt, speed, view.transform);
         if (Index >= children.Length) { State = Phase.Done; return; }
         if (State == Phase.Done) return;
         if (State == Phase.Checking)
@@ -73,6 +78,14 @@ public class VisitQueue : MonoBehaviour
             return;
         }
         bool leaving = State == Phase.Leaving;
+        if (leaving && admitted)
+        {
+            int id = ids[Index];
+            hall.Admit(figures[id].sprite, day.journal[id].firstName, children[Index].position);
+            admitted = false;
+            FinishVisit();
+            return;
+        }
         for (int i = Index; i < children.Length; i++)
         {
             Vector3 goal = leaving && i == Index ? exitPoint.position :
@@ -85,11 +98,11 @@ public class VisitQueue : MonoBehaviour
             return;
         }
         if (children[Index].position != exitPoint.position) return;
-        if(admitted && hall){
-            int id=ids[Index];
-            hall.Admit(figures[id].sprite,day.journal[id].firstName);
-            admitted=false;
-        }
+        FinishVisit();
+    }
+
+    void FinishVisit()
+    {
         children[Index].gameObject.SetActive(false);
         if (retry) ReturnToLine();
         Index++;
@@ -146,6 +159,12 @@ public class VisitQueue : MonoBehaviour
             return;
         }
 
+        bool opening = showOpening && OpeningSequence.Available && roster.Count > 0;
+        if (opening)
+        {
+            int bunny = roster.FindIndex(entry => entry.record.costume == "Заяц");
+            if (bunny > 0) (roster[0], roster[bunny]) = (roster[bunny], roster[0]);
+        }
         hall.Prepare();
         children = new Transform[roster.Count];
         for (int i = 0; i < figures.Length; i++)
@@ -176,7 +195,8 @@ public class VisitQueue : MonoBehaviour
         });
         DailyJournal=System.Array.AsReadOnly(entries);
         if(roster.Count==0) State=Phase.Done;
-        crowd.Begin();
+        if (opening) new GameObject("Вступление").AddComponent<OpeningSequence>().Begin(this);
+        else crowd.Begin();
     }
 
     void ReturnToLine()
