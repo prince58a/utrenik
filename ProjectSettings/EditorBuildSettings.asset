@@ -6,9 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Queue.unity
+    path: Assets/Scenes/Queue.unity
     guid: 48b45822eede159479ede17b15c9d895
   - enabled: 1
-    path: Assets/Finale.unity
+    path: Assets/Scenes/Finale.unity
     guid: 36e4a431f18e3f24eb5037cdb0d4ae68
   m_configObjects: {}
