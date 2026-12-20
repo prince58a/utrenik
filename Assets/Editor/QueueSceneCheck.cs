@@ -45,7 +45,7 @@ public static class QueueSceneCheck
         for (int i = 0; i < figures.Length; i++)
         {
             var figure = figures[i];
-            var sprite = i < profiles.Length ? profiles[i]?.normal?.sprite : null;
+            var sprite = i < profiles.Length ? profiles[i]?.cleanSprite : null;
             Undo.RecordObjects(new UnityEngine.Object[] { figure, figure.transform }, "Обновить спрайты");
             figure.sprite = sprite;
             if (sprite) Classroom.Fit(figure, height);

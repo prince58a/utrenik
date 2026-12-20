@@ -124,7 +124,7 @@ public sealed class OpeningSequence : MonoBehaviour
                 float z=4.86f+i*1.53f;
                 Box("Рисунок",new Vector3(x-side*.09f,1.76f,z),new Vector3(.035f,.86f,.68f),paper);
                 var m=queue.figures[0].sharedMaterial;
-                var sprite=queue.database.profiles[i%queue.database.profiles.Length].normal.sprite;
+                var sprite=queue.database.profiles[i%queue.database.profiles.Length].cleanSprite;
                 var art=new GameObject("Карнавал").AddComponent<SpriteRenderer>();
                 art.transform.SetParent(transform);art.sprite=sprite;art.sharedMaterial=m;
                 art.transform.position=new Vector3(x-side*.12f,1.76f,z);
@@ -172,7 +172,7 @@ public sealed class OpeningSequence : MonoBehaviour
         for(int i=0;i<performers.Length;i++)
         {
             var child=new GameObject("Архив").AddComponent<SpriteRenderer>();
-            child.sprite=queue.database.profiles[i%queue.database.profiles.Length].normal.sprite;
+            child.sprite=queue.database.profiles[i%queue.database.profiles.Length].cleanSprite;
             child.transform.SetParent(transform);
             child.transform.localScale=Vector3.one*1.48f/child.sprite.bounds.size.y;
             performers[i]=child.transform;

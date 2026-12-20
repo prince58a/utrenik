@@ -10,7 +10,7 @@ public class ChildRecord
 }
 
 [Flags]
-public enum Parts { Нет = 0, Уши = 1, Хвост = 2, Полоски = 4, Когти = 8, Треуголка = 16 }
+public enum Parts { Нет = 0, Уши = 1, Хвост = 2, Полоски = 4, Когти = 8, Треуголка = 16, Корона = 32 }
 public enum Shoes { Уличная, Тапочки, Носки }
 public class Admission
 {
@@ -19,7 +19,14 @@ public class Admission
     public string[] allowedGroups = { "Клубничка", "Машинка" };
     public string[] returnGroups = { "Клубничка" };
     public bool requireTail;
-    public static Parts Required(string costume) => costume=="Пират" ? Parts.Треуголка : costume == "Заяц" ? Parts.Уши | Parts.Хвост : Parts.Уши | Parts.Хвост | Parts.Полоски | Parts.Когти;
+    public static Parts Required(string costume) => costume switch
+    {
+        "Тигр" => Parts.Уши | Parts.Хвост | Parts.Полоски | Parts.Когти,
+        "Заяц" or "Лиса" or "Волк" or "Поросёнок" => Parts.Уши | Parts.Хвост,
+        "Пират" => Parts.Треуголка,
+        "Снегурочка" => Parts.Корона,
+        _ => Parts.Нет
+    };
 
     public Admission(int count)
     {
@@ -41,9 +48,10 @@ public class Admission
         if(c.firstName!=r.firstName || c.surname!=r.surname) issues |= Issue.Имя;
         if(c.group!=r.group || Array.IndexOf(allowedGroups,r.group)<0) issues |= Issue.Группа;
         if(c.portrait!=r.portrait || v.appearance!=r.portrait) issues |= Issue.Внешность;
-        if(c.costume!=r.costume || v.outfit!=r.costume || v.parts!=Required(r.costume)) issues |= Issue.Костюм;
+        if (v.hasCostumeError || c.costume != r.costume || v.outfit != r.costume || v.parts != Required(r.costume))
+            issues |= Issue.Костюм;
         if(requireTail && (v.parts & Parts.Хвост)==0) issues |= Issue.Хвост;
-        if(v.shoes==Shoes.Уличная) issues |= Issue.Обувь;
+        if(v.NeedsChange) issues |= Issue.Обувь;
         if(v.spokenTitle!=r.poem) issues |= Issue.Стих;
         if(v.HasForbiddenItem(forbidden,permissions)) issues |= Issue.Карманы;
         return issues;
@@ -56,15 +64,16 @@ public class Admission
         var kid=visitors[id];
         var record=journal[id];
         // One missing tail can fail both the costume and the special rule.
-        if((issues & Issue.Хвост)!=0 && kid.outfit==record.costume &&
+        if((issues & Issue.Хвост)!=0 && !kid.hasCostumeError && kid.outfit==record.costume &&
            kid.card.costume==record.costume && (kid.parts | Parts.Хвост)==Required(record.costume))
             issues &= ~Issue.Костюм;
         int flags=(int)issues;
         if((flags & (flags-1))!=0) return Decision.Reject;
         switch(issues)
         {
-            case Issue.Стих: return Decision.Return;
-            case Issue.Обувь: return kid.hasShoeBag ? Decision.Return : Decision.Reject;
+            case Issue.Стих:
+            case Issue.Обувь:
+                return Decision.Return;
             case Issue.Костюм:
             case Issue.Хвост:
                 return Array.IndexOf(returnGroups,record.group)>=0 ? Decision.Return : Decision.Reject;
@@ -76,24 +85,12 @@ public class Admission
     {
         var v=visitors[i];
         var r=journal[i];
+        v.hasCostumeError = false;
         v.parts=Required(r.costume);
         v.outfit=v.card.costume=r.costume;
-        if(v.shoes==Shoes.Уличная && v.hasShoeBag)
-        {
-            v.shoes=Shoes.Тапочки;
-            v.hasShoeBag=false;
-        }
+        // При повторном визите ребёнок приносит сменку в руках.
+        if (v.NeedsChange) v.hasShoeBag = true;
         v.spokenTitle=r.poem;
         v.card.poem=r.poem;
-
     }
 }
-
-
-
-
-
-
-
-
-

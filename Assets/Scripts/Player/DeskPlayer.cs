@@ -35,11 +35,16 @@ public sealed class DeskPlayer : MonoBehaviour
     Camera View => queue.view;
     bool Checking => queue.State == VisitQueue.Phase.Checking;
 
+    public void ApplySettings()
+    {
+        mouseSpeed = GameSettings.MouseSpeed;
+        invertY = GameSettings.InvertY;
+    }
+
     void Awake()
     {
         motor = GetComponent<CharacterController>();
-        mouseSpeed = GameSettings.MouseSpeed;
-        invertY = GameSettings.InvertY;
+        ApplySettings();
         if (!queue || !queue.view || !queue.lookPoint || !body || !body.GetComponent<MeshRenderer>())
         {
             Debug.LogError("Проверьте ссылки на камеру, капсулу и место игрока.", this);
@@ -61,6 +66,8 @@ public sealed class DeskPlayer : MonoBehaviour
         if (!locked) dragging = false;
     }
 
+    public void SetPaused(bool paused) => Capture(!paused && enabled && !Seated);
+
     void OnDisable() => Capture(false);
     void OnApplicationFocus(bool active) { if (!active) Capture(false); }
 
@@ -77,7 +84,7 @@ public sealed class DeskPlayer : MonoBehaviour
 
     public void ToggleSeat()
     {
-        if (queue.InHall || queue.Transitioning) return;
+        if (queue.Paused || queue.InHall || queue.Transitioning) return;
         if (!Seated)
         {
             if (NearSeat) Sit();
@@ -115,11 +122,10 @@ public sealed class DeskPlayer : MonoBehaviour
 
     void Update()
     {
-        if (queue.InHall || queue.Transitioning) return;
+        if (queue.Paused || queue.InHall || queue.Transitioning) return;
         if (Input.GetKeyDown(useSeat)) { ToggleSeat(); return; }
         if (!Seated)
         {
-            if (Input.GetKeyDown(KeyCode.Escape)) Capture(false);
             if (Input.GetMouseButtonDown(0)) Capture(true);
             if (Captured) ReadMouse();
             var input = Captured ? new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")) : Vector2.zero;
@@ -127,7 +133,7 @@ public sealed class DeskPlayer : MonoBehaviour
             return;
         }
 
-        if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Escape)) Focus();
+        if (Input.GetKeyDown(KeyCode.Space)) Focus();
         if (Input.GetMouseButtonDown(1))
         {
             yaw = View.transform.eulerAngles.y;
@@ -156,7 +162,7 @@ public sealed class DeskPlayer : MonoBehaviour
 
     void LateUpdate()
     {
-        if (queue.InHall || queue.Transitioning) return;
+        if (queue.Paused || queue.InHall || queue.Transitioning) return;
         if (Checking && focusedVisit != queue.Index)
         {
             focusedVisit = queue.Index;

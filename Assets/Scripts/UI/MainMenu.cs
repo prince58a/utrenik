@@ -1,20 +1,12 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.EventSystems;
 using UI = UnityEngine.UI;
 
-public sealed class MainMenu : MonoBehaviour
+public sealed class MainMenu : MenuWithSettings
 {
     [Header("Главное меню")]
-    public GameObject home, settings;
-    public UI.Button play, options, exit;
-
-    [Header("Настройки")]
-    public UI.Slider volume, sensitivity;
-    public TMP_Text volumeLabel, sensitivityLabel;
-    public UI.Toggle invertY;
-    public UI.Button reset, back;
+    public UI.Button play, exit;
 
     [Header("Пасхалка")]
     public UI.Button title;
@@ -26,16 +18,9 @@ public sealed class MainMenu : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         play.onClick.AddListener(Play);
-        options.onClick.AddListener(OpenSettings);
+        BindSettings();
         exit.onClick.AddListener(Quit);
-        back.onClick.AddListener(CloseSettings);
-        reset.onClick.AddListener(() => SetControls(1f, 1f, false));
-        volume.onValueChanged.AddListener(_ => UpdatePreview());
-        sensitivity.onValueChanged.AddListener(_ => UpdatePreview());
         if (title && surprise) title.onClick.AddListener(TapTitle);
-
-        home.SetActive(true);
-        settings.SetActive(false);
         if (surprise) surprise.SetActive(false);
     }
 
@@ -44,37 +29,6 @@ public sealed class MainMenu : MonoBehaviour
     void Update()
     {
         if (settings.activeSelf && Input.GetKeyDown(KeyCode.Escape)) CloseSettings();
-    }
-
-    void OpenSettings()
-    {
-        home.SetActive(false);
-        settings.SetActive(true);
-        SetControls(GameSettings.Volume, GameSettings.MouseSpeed, GameSettings.InvertY);
-        EventSystem.current.SetSelectedGameObject(volume.gameObject);
-    }
-
-    void SetControls(float sound, float speed, bool inverted)
-    {
-        volume.SetValueWithoutNotify(sound * 100);
-        sensitivity.SetValueWithoutNotify(speed * 100);
-        invertY.SetIsOnWithoutNotify(inverted);
-        UpdatePreview();
-    }
-
-    void UpdatePreview()
-    {
-        AudioListener.volume = volume.value / 100f;
-        volumeLabel.text = $"{volume.value:0}%";
-        sensitivityLabel.text = $"{sensitivity.value:0}%";
-    }
-
-    void CloseSettings()
-    {
-        GameSettings.Save(volume.value / 100f, sensitivity.value / 100f, invertY.isOn);
-        settings.SetActive(false);
-        home.SetActive(true);
-        EventSystem.current.SetSelectedGameObject(options.gameObject);
     }
 
     void Play()

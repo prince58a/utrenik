@@ -22,11 +22,14 @@ public class VisitQueue : MonoBehaviour
     Transform[] children;
     public Transform deskPoint, exitPoint;
     [Min(0.1f)] public float speed = 3;
+    [Min(0.1f), Tooltip("Расстояние между детьми в очереди, в метрах")]
+    public float queueSpacing = 1f;
     public enum Phase { Approaching, Checking, Leaving, Done }
     public Phase State { get; private set; }
     public int Index { get; private set; }
 
     public InspectionClock Clock { get; } = new InspectionClock();
+    public bool Paused { get; set; }
     public bool InspectionPaused => State == Phase.Checking && !player.Seated;
 
     public bool InHall { get; private set; }
@@ -53,6 +56,7 @@ public class VisitQueue : MonoBehaviour
 
     void Update()
     {
+        if (Paused) return;
         Tick(Time.unscaledDeltaTime);
         AdvanceRoom(Time.unscaledDeltaTime);
         crowd?.Fade(State==Phase.Done?0:Clock.Intensity,Time.unscaledDeltaTime);
@@ -89,7 +93,7 @@ public class VisitQueue : MonoBehaviour
         for (int i = Index; i < children.Length; i++)
         {
             Vector3 goal = leaving && i == Index ? exitPoint.position :
-                deskPoint.position + deskPoint.forward * ((i - Index) * 2);
+                deskPoint.position + deskPoint.forward * ((i - Index) * queueSpacing);
             children[i].position = Vector3.MoveTowards(children[i].position, goal, speed * dt);
         }
         if (!leaving)
@@ -114,7 +118,7 @@ public class VisitQueue : MonoBehaviour
     readonly System.Collections.Generic.Dictionary<ChildRecord,JournalChecks> marks = new System.Collections.Generic.Dictionary<ChildRecord,JournalChecks>();
 
     public JournalChecks ChecksFor(ChildRecord record) => marks[record];
-    public bool CanDecide => State == Phase.Checking && day != null && player.AtDesk;
+    public bool CanDecide => !Paused && State == Phase.Checking && day != null && player.AtDesk;
 
     public ChildRecord CurrentRecord => State == Phase.Checking ? day.journal[ids[Index]] : null;
     public Child CurrentChild => State == Phase.Checking ? day.visitors[ids[Index]] : null;
@@ -138,7 +142,7 @@ public class VisitQueue : MonoBehaviour
     public string[] returnGroups={"Клубничка"};
 
     public Admission Day => day;
-    ChildLook[] normalLooks;
+    ChildProfile[] profiles;
     void Start()
     {
         if (!player || !room || !hall || !hall.viewPoint || !view || !lookPoint || !deskPoint || !exitPoint ||
@@ -175,8 +179,7 @@ public class VisitQueue : MonoBehaviour
         }
 
         day=new Admission(roster.Count);
-        normalLooks=new ChildLook[roster.Count];
-        repairedSprites=new Sprite[roster.Count];
+        profiles = new ChildProfile[roster.Count];
         ids=new int[roster.Count];
         for(int i=0;i<roster.Count;i++){
             var entry=roster[i];
@@ -184,9 +187,8 @@ public class VisitQueue : MonoBehaviour
             day.journal[i]=entry.record;
             marks.Add(entry.record,new JournalChecks(false));
             day.visitors[i]=entry.child;
-            normalLooks[i]=entry.normal;
-            SetFigure(i, entry.look.sprite);
-            repairedSprites[i]=entry.normal.sprite;
+            profiles[i] = entry.profile;
+            RefreshFigure(i);
         }
         var entries=(ChildRecord[])day.journal.Clone();
         System.Array.Sort(entries,(a,b)=>{
@@ -202,20 +204,15 @@ public class VisitQueue : MonoBehaviour
     void ReturnToLine()
     {
         int id=ids[Index];
-        var before=day.Check(id);
-        var kid=day.visitors[id];
-        bool changeLook=(before&(Admission.Issue.Обувь|Admission.Issue.Костюм|Admission.Issue.Хвост))!=0;
         day.Repair(id);
-        if(changeLook) normalLooks[id].Apply(kid);
-        else repairedSprites[id]=figures[id].sprite;
-        SetFigure(id, repairedSprites[id]);
+        RefreshFigure(id);
         var child=children[Index];
         int n=children.Length;
         System.Array.Resize(ref children,n+1);
         System.Array.Resize(ref ids,n+1);
         children[n]=child;
         ids[n]=id;
-        child.position=deskPoint.position+deskPoint.forward*Mathf.Max(3,2*(n-Index));
+        child.position=deskPoint.position+deskPoint.forward*Mathf.Max(3f, queueSpacing * (n - Index));
         child.gameObject.SetActive(true);
         retry=false;
     }
@@ -237,18 +234,16 @@ public class VisitQueue : MonoBehaviour
         State = Phase.Leaving;
     }
 
-    Sprite[] repairedSprites;
-
-    void SetFigure(int id, Sprite sprite)
+    void RefreshFigure(int id)
     {
         var figure = figures[id];
-        figure.sprite = sprite;
+        figure.sprite = profiles[id].SpriteFor(day.visitors[id]);
         Classroom.Fit(figure, 2f);
     }
 
     void LateUpdate()
     {
-        if (InHall || ids == null) return;
+        if (Paused || InHall || ids == null) return;
         for (int i = 0; i < figures.Length; i++)
         {
             var figure = figures[i];

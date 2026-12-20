@@ -21,7 +21,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    7d854122e3ed73f428d3f6fefbed6a83: -8347705093774155217
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -231,7 +231,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    7d854122e3ed73f428d3f6fefbed6a83: -7250176881618215684
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -488,7 +488,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    7d854122e3ed73f428d3f6fefbed6a83: -4374068332901647204
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -790,7 +790,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    7d854122e3ed73f428d3f6fefbed6a83: -1555898629500579585
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -1046,7 +1046,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    7d854122e3ed73f428d3f6fefbed6a83: -546012809594042919
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -1247,90 +1247,158 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f2b67ca3f5eeca4c9b102bfad1203de, type: 3}
   m_Name: Children
   m_EditorClassIdentifier: Assembly-CSharp::ChildDatabase
+  dailyLimit: 8
+  shuffle: 1
+  animalCostumes:
+  - "\u0417\u0430\u044F\u0446"
+  - "\u0422\u0438\u0433\u0440"
+  - "\u041B\u0438\u0441\u0430"
+  - "\u0412\u043E\u043B\u043A"
+  - "\u041F\u043E\u0440\u043E\u0441\u0451\u043D\u043E\u043A"
+  dirtyShoesChance: 0.5
+  wrongCostumeChance: 0.5
+  wrongVerseChance: 0.2
+  pocketChance: 0.5
   profiles:
+  - record:
+      age: 6
+      firstName: "\u041C\u0438\u0448\u0430"
+      surname: "\u0417\u0438\u043C\u0438\u043D"
+      group: "\u041C\u0430\u0448\u0438\u043D\u043A\u0430"
+      portrait: "\u0440\u0443\u0441\u044B\u0439"
+      costume: "\u0417\u0430\u044F\u0446"
+      poem: "\u041D\u0430 \u043A\u0430\u0442\u043A\u0435"
+      stanza: "\u041D\u0430 \u043A\u0430\u0442\u043A\u0435 \u0437\u0432\u0435\u043D\u044F\u0442
+        \u043A\u043E\u043D\u044C\u043A\u0438"
+    shoeMode: 0
+    cleanSprite: {fileID: 1689714100, guid: ffa584e5a03c2bc438d9f9a7bcdb363e, type: 3}
+    dirtySprite: {fileID: -603455439, guid: d24c9e0c875f6384e85efd6f8186742a, type: 3}
+    withShoesSprite: {fileID: -1833909086, guid: 12dd3a2c27144fd4c8aeff88aad89e3a, type: 3}
+    costumeMode: 0
+    wrongCleanSprite: {fileID: 0}
+    wrongDirtySprite: {fileID: 0}
+    wrongWithShoesSprite: {fileID: 0}
   - record:
       age: 4
       firstName: "\u041F\u0435\u0442\u044F"
       surname: "\u041E\u0440\u043B\u043E\u0432"
       group: "\u041A\u043B\u0443\u0431\u043D\u0438\u0447\u043A\u0430"
-      portrait: "\u0440\u044B\u0436\u0438\u0439"
-      costume: "\u041F\u0438\u0440\u0430\u0442"
-      poem: "Зима"
+      portrait: "\u0431\u0440\u044E\u043D\u0435\u0442"
+      costume: "\u0422\u0438\u0433\u0440"
+      poem: "\u0417\u0438\u043C\u0430"
       stanza: "\u0411\u0435\u043B\u044B\u0439 \u0441\u043D\u0435\u0433 \u0443\u043A\u0440\u044B\u043B
         \u0434\u043E\u043C\u0430"
-    normal:
-      sprite: {fileID: -1555898629500579585}
-      outfit: "\u041F\u0438\u0440\u0430\u0442"
-      parts: 16
-      shoes: 1
-      hasShoeBag: 0
-      appearance: "\u0440\u044B\u0436\u0438\u0439"
-    alternatives:
-    - sprite: {fileID: -546012809594042919}
-      outfit: "\u041F\u0438\u0440\u0430\u0442"
-      parts: 16
-      shoes: 0
-      hasShoeBag: 0
-      appearance: "\u0440\u044B\u0436\u0438\u0439"
+    shoeMode: 0
+    cleanSprite: {fileID: -1251853590, guid: ffa584e5a03c2bc438d9f9a7bcdb363e, type: 3}
+    dirtySprite: {fileID: 1898610883, guid: d24c9e0c875f6384e85efd6f8186742a, type: 3}
+    withShoesSprite: {fileID: -246009086, guid: 12dd3a2c27144fd4c8aeff88aad89e3a, type: 3}
+    costumeMode: 1
+    wrongCleanSprite: {fileID: 173397702, guid: ffa584e5a03c2bc438d9f9a7bcdb363e, type: 3}
+    wrongDirtySprite: {fileID: -2008445422, guid: d24c9e0c875f6384e85efd6f8186742a, type: 3}
+    wrongWithShoesSprite: {fileID: -247508125, guid: 12dd3a2c27144fd4c8aeff88aad89e3a, type: 3}
   - record:
       age: 6
       firstName: "\u0410\u043D\u044F"
       surname: "\u0411\u0435\u043B\u043E\u0432\u0430"
       group: "\u041C\u0430\u0448\u0438\u043D\u043A\u0430"
       portrait: "\u0440\u0443\u0441\u0430\u044F"
-      costume: "\u0422\u0438\u0433\u0440"
-      poem: "Метель"
+      costume: "\u0421\u043D\u0435\u0433\u0443\u0440\u043E\u0447\u043A\u0430"
+      poem: "\u041C\u0435\u0442\u0435\u043B\u044C"
       stanza: "\u0412\u0435\u0442\u043A\u0438 \u0433\u043D\u0443\u0442\u0441\u044F
         \u043E\u0442 \u0441\u043D\u0435\u0436\u043A\u0430"
-    normal:
-      sprite: {fileID: -8347705093774155217}
-      outfit: "\u0422\u0438\u0433\u0440"
-      parts: 15
-      shoes: 1
-      hasShoeBag: 0
-      appearance: "\u0440\u0443\u0441\u0430\u044F"
-    alternatives:
-    - sprite: {fileID: 433885821950181120}
-      outfit: "\u0422\u0438\u0433\u0440"
-      parts: 15
-      shoes: 0
-      hasShoeBag: 1
-      appearance: "\u0440\u0443\u0441\u0430\u044F"
+    shoeMode: 0
+    cleanSprite: {fileID: -274089198, guid: ffa584e5a03c2bc438d9f9a7bcdb363e, type: 3}
+    dirtySprite: {fileID: 1872103783, guid: d24c9e0c875f6384e85efd6f8186742a, type: 3}
+    withShoesSprite: {fileID: 2097353864, guid: 12dd3a2c27144fd4c8aeff88aad89e3a, type: 3}
+    costumeMode: 0
+    wrongCleanSprite: {fileID: 0}
+    wrongDirtySprite: {fileID: 0}
+    wrongWithShoesSprite: {fileID: 0}
+  - record:
+      age: 5
+      firstName: "\u041A\u043E\u043B\u044F"
+      surname: "\u0421\u043E\u043A\u043E\u043B\u043E\u0432"
+      group: "\u041A\u043B\u0443\u0431\u043D\u0438\u0447\u043A\u0430"
+      portrait: "\u0433\u043E\u043B\u0443\u0431\u044B\u0435 \u0433\u043B\u0430\u0437\u0430"
+      costume: "\u0413\u0443\u0431\u043A\u0430"
+      poem: "\u0421\u043D\u0435\u0436\u0438\u043D\u043A\u0438"
+      stanza: 
+    shoeMode: 0
+    cleanSprite: {fileID: -5739759, guid: ffa584e5a03c2bc438d9f9a7bcdb363e, type: 3}
+    dirtySprite: {fileID: -706077963, guid: d24c9e0c875f6384e85efd6f8186742a, type: 3}
+    withShoesSprite: {fileID: 2064837203, guid: 12dd3a2c27144fd4c8aeff88aad89e3a, type: 3}
+    costumeMode: 0
+    wrongCleanSprite: {fileID: 0}
+    wrongDirtySprite: {fileID: 0}
+    wrongWithShoesSprite: {fileID: 0}
+  - record:
+      age: 5
+      firstName: "\u041B\u0438\u0437\u0430"
+      surname: "\u041A\u043E\u0442\u043E\u0432\u0430"
+      group: "\u041A\u043B\u0443\u0431\u043D\u0438\u0447\u043A\u0430"
+      portrait: "\u0440\u044B\u0436\u0430\u044F"
+      costume: "\u041B\u0438\u0441\u0430"
+      poem: "\u0401\u043B\u043E\u0447\u043A\u0430"
+      stanza: 
+    shoeMode: 0
+    cleanSprite: {fileID: 2041850798, guid: ffa584e5a03c2bc438d9f9a7bcdb363e, type: 3}
+    dirtySprite: {fileID: -649156299, guid: d24c9e0c875f6384e85efd6f8186742a, type: 3}
+    withShoesSprite: {fileID: -1109846803, guid: 12dd3a2c27144fd4c8aeff88aad89e3a, type: 3}
+    costumeMode: 0
+    wrongCleanSprite: {fileID: 0}
+    wrongDirtySprite: {fileID: 0}
+    wrongWithShoesSprite: {fileID: 0}
   - record:
       age: 6
-      firstName: "\u041C\u0438\u0448\u0430"
-      surname: "\u0417\u0438\u043C\u0438\u043D"
+      firstName: "\u0412\u0430\u043D\u044F"
+      surname: "\u041C\u043E\u0440\u043E\u0437\u043E\u0432"
       group: "\u041C\u0430\u0448\u0438\u043D\u043A\u0430"
-      portrait: "\u0431\u0440\u044E\u043D\u0435\u0442"
-      costume: "\u0417\u0430\u044F\u0446"
-      poem: "На катке"
-      stanza: "\u041D\u0430 \u043A\u0430\u0442\u043A\u0435 \u0437\u0432\u0435\u043D\u044F\u0442
-        \u043A\u043E\u043D\u044C\u043A\u0438"
-    normal:
-      sprite: {fileID: 5666688178634608562}
-      outfit: "\u0417\u0430\u044F\u0446"
-      parts: 3
-      shoes: 1
-      hasShoeBag: 0
-      appearance: "\u0431\u0440\u044E\u043D\u0435\u0442"
-    alternatives:
-    - sprite: {fileID: -4374068332901647204}
-      outfit: "\u0417\u0430\u044F\u0446"
-      parts: 1
-      shoes: 1
-      hasShoeBag: 0
-      appearance: "\u0431\u0440\u044E\u043D\u0435\u0442"
-    - sprite: {fileID: -7250176881618215684}
-      outfit: "\u0417\u0430\u044F\u0446"
-      parts: 3
-      shoes: 0
-      hasShoeBag: 1
-      appearance: "\u0431\u0440\u044E\u043D\u0435\u0442"
-  alternateChance: 0.5
-  wrongVerseChance: 0.2
-  pocketChance: 0.5
-  dailyLimit: 2
-  shuffle: 1
+      portrait: "\u0431\u043B\u043E\u043D\u0434\u0438\u043D"
+      costume: "\u0412\u043E\u043B\u043A"
+      poem: "\u0421\u0430\u043D\u043A\u0438"
+      stanza: 
+    shoeMode: 0
+    cleanSprite: {fileID: -523239210, guid: ffa584e5a03c2bc438d9f9a7bcdb363e, type: 3}
+    dirtySprite: {fileID: -473391312, guid: d24c9e0c875f6384e85efd6f8186742a, type: 3}
+    withShoesSprite: {fileID: 1167700521, guid: 12dd3a2c27144fd4c8aeff88aad89e3a, type: 3}
+    costumeMode: 0
+    wrongCleanSprite: {fileID: 0}
+    wrongDirtySprite: {fileID: 0}
+    wrongWithShoesSprite: {fileID: 0}
+  - record:
+      age: 5
+      firstName: "\u041C\u0430\u0448\u0430"
+      surname: "\u0412\u043E\u043B\u043A\u043E\u0432\u0430"
+      group: "\u041A\u043B\u0443\u0431\u043D\u0438\u0447\u043A\u0430"
+      portrait: "\u0431\u0440\u044E\u043D\u0435\u0442\u043A\u0430"
+      costume: "\u0412\u043E\u043B\u043A"
+      poem: "\u0421\u043D\u0435\u0433\u043E\u0432\u0438\u043A"
+      stanza: 
+    shoeMode: 0
+    cleanSprite: {fileID: -1442839954, guid: ffa584e5a03c2bc438d9f9a7bcdb363e, type: 3}
+    dirtySprite: {fileID: -507132892, guid: d24c9e0c875f6384e85efd6f8186742a, type: 3}
+    withShoesSprite: {fileID: 675039966, guid: 12dd3a2c27144fd4c8aeff88aad89e3a, type: 3}
+    costumeMode: 1
+    wrongCleanSprite: {fileID: 889501335, guid: ffa584e5a03c2bc438d9f9a7bcdb363e, type: 3}
+    wrongDirtySprite: {fileID: 125851151, guid: d24c9e0c875f6384e85efd6f8186742a, type: 3}
+    wrongWithShoesSprite: {fileID: 1144050476, guid: 12dd3a2c27144fd4c8aeff88aad89e3a, type: 3}
+  - record:
+      age: 5
+      firstName: "\u0421\u0430\u0448\u0430"
+      surname: "\u041D\u043E\u0432\u0438\u043A\u043E\u0432"
+      group: "\u041A\u043B\u0443\u0431\u043D\u0438\u0447\u043A\u0430"
+      portrait: "\u0431\u043B\u043E\u043D\u0434\u0438\u043D"
+      costume: "\u041F\u043E\u0440\u043E\u0441\u0451\u043D\u043E\u043A"
+      poem: "\u041F\u0435\u0440\u0432\u044B\u0439 \u0441\u043D\u0435\u0433"
+      stanza: 
+    shoeMode: 0
+    cleanSprite: {fileID: 1330339402, guid: ffa584e5a03c2bc438d9f9a7bcdb363e, type: 3}
+    dirtySprite: {fileID: -111065660, guid: d24c9e0c875f6384e85efd6f8186742a, type: 3}
+    withShoesSprite: {fileID: 790154228, guid: 12dd3a2c27144fd4c8aeff88aad89e3a, type: 3}
+    costumeMode: 1
+    wrongCleanSprite: {fileID: 2143921197, guid: ffa584e5a03c2bc438d9f9a7bcdb363e, type: 3}
+    wrongDirtySprite: {fileID: -330055814, guid: d24c9e0c875f6384e85efd6f8186742a, type: 3}
+    wrongWithShoesSprite: {fileID: 875972840, guid: 12dd3a2c27144fd4c8aeff88aad89e3a, type: 3}
 --- !u!213 &433885821950181120
 Sprite:
   m_ObjectHideFlags: 0
@@ -1352,7 +1420,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    7d854122e3ed73f428d3f6fefbed6a83: 433885821950181120
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -1562,7 +1630,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    7d854122e3ed73f428d3f6fefbed6a83: 5666688178634608562
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:

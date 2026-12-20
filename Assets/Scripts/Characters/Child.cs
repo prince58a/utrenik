@@ -6,8 +6,10 @@ public class Child
     public string appearance, outfit, spokenTitle;
     public PocketItem[] left=Array.Empty<PocketItem>(), right=Array.Empty<PocketItem>();
     public Parts parts;
+    public bool hasCostumeError;
     public Shoes shoes;
     public bool hasShoeBag;
+    public bool NeedsChange => shoes == Shoes.Уличная && !hasShoeBag;
 
     public bool HasForbiddenItem(PocketItem[] extraBans, CostumePermission[] permissions)
     {
@@ -36,4 +38,3 @@ public struct CostumePermission
         new CostumePermission { item=PocketItem.ИгрушечнаяСабля, costume="Пират" }
     };
 }
-

@@ -61,10 +61,14 @@ public sealed class QueueCanvas : MonoBehaviour
 
     void Awake()
     {
+        // The editor preview stays hidden until the first unpaused refresh.
+        desk.SetActive(false);
+        controls.SetActive(false);
+        timer.SetActive(false);
         string key = Player.useSeat.ToString();
-        deskKeys = $"ПКМ   Осмотреться      ·      {key}   Встать";
-        lookKeys = $"ПКМ   Обзор      ·      Пробел   К столу      ·      {key}   Встать";
-        seatKeys = $"WASD   Движение      ·      {key}   Сесть";
+        deskKeys = $"ПКМ   Осмотреться      ·      {key}   Встать      ·      Esc   Пауза";
+        lookKeys = $"ПКМ   Обзор      ·      Пробел   К столу      ·      {key}   Встать      ·      Esc   Пауза";
+        seatKeys = $"WASD   Движение      ·      {key}   Сесть      ·      Esc   Пауза";
         open.onClick.AddListener(() => SetJournal(true));
         close.onClick.AddListener(() => SetJournal(false));
         prev.onClick.AddListener(() => ChangePage(-1));
@@ -198,7 +202,7 @@ public sealed class QueueCanvas : MonoBehaviour
 
     void LateUpdate()
     {
-        if (!queue || queue.Day == null) return;
+        if (!queue || queue.Paused || queue.Day == null) return;
         fade.gameObject.SetActive(queue.Transitioning);
         if (queue.Transitioning) fade.canvasRenderer.SetAlpha(queue.Fade);
         bool visible = !queue.InHall && !queue.Transitioning && !queue.Clock.Lost;
@@ -228,8 +232,8 @@ public sealed class QueueCanvas : MonoBehaviour
         focus.gameObject.SetActive(Player.Looking && !Player.Captured);
         controlsText.text = Player.AtDesk ? deskKeys :
             Player.Seated ? lookKeys :
-            !Player.Captured ? "ЛКМ   Вернуться к управлению" :
-            Player.NearSeat ? seatKeys : "WASD   Ходьба    ·    Shift   Бег    ·    Пробел   Прыжок    ·    Esc   Курсор";
+            !Player.Captured ? "ЛКМ   Вернуться к управлению    ·    Esc   Пауза" :
+            Player.NearSeat ? seatKeys : "WASD   Ходьба    ·    Shift   Бег    ·    Пробел   Прыжок    ·    Esc   Пауза";
         if (!timer.activeSelf) return;
         int seconds = (int)Math.Ceiling(queue.Clock.Remaining);
         int tenths = Mathf.RoundToInt((float)queue.Clock.Debt * 10);
