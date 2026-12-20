@@ -7,8 +7,6 @@ public class VisitQueue : MonoBehaviour
     public Classroom hall;
     [Header("Вступление")]
     public bool showOpening = true;
-    [Tooltip("Префаб заведующей с опорой у ног. Если пусто, используется квадрат.")]
-    public GameObject directorPrefab;
     public DeskPlayer player;
     public Camera view;
     public Transform lookPoint;
@@ -32,41 +30,76 @@ public class VisitQueue : MonoBehaviour
     public bool Paused { get; set; }
     public bool InspectionPaused => State == Phase.Checking && !player.Seated;
 
+    public float FeedbackTime { get; private set; }
+    public event System.Action<string,string,bool> DecisionError;
+
     public bool InHall { get; private set; }
     float transition;
     public float Fade => Mathf.Clamp01(1.25f - 2.5f * Mathf.Abs(transition - .5f));
     public bool Transitioning => transition>0 && transition<1;
     public void AdvanceRoom(float dt)
     {
-        if(State!=Phase.Done || hall.Entering || Clock.Lost || decisions.Count==0 || transition>=1) return;
+        if(FeedbackTime > 0 || State!=Phase.Done || (!Clock.Lost && (hall.Entering || decisions.Count==0)) || transition>=1) return;
         if(transition==0){
             player.EndShift();
             DayFinale.CompletedDay=Today;
+            ScoreDay();
         }
         transition=Mathf.Min(1,transition+dt);
         if(transition<.5f || InHall) return;
+        BeginEnding();
+    }
+
+    public void BeginEnding()
+    {
+        if (InHall) return;
+        InHall = true;
+        enabled = false;
+        if (player.enabled) player.EndShift();
+        crowd.murmur.Stop();
+        crowd.cry.Stop();
+        var hud = FindAnyObjectByType<QueueCanvas>();
+        if (hud) hud.gameObject.SetActive(false);
         room.SetActive(false);
         hall.gameObject.SetActive(true);
-        InHall=true;
-        view.orthographic=false;
-        view.fieldOfView=60;
-        view.transform.SetPositionAndRotation(hall.viewPoint.position, hall.viewPoint.rotation);
+        new GameObject("Финал утренника").AddComponent<HallEnding>().Begin(this);
     }
     bool admitted;
+    int exitLeg;
+
+    // Pass the waiting line on the right, then straighten up before the door.
+    void WalkBack(Transform child, float distance)
+    {
+        var exit = exitPoint.position;
+        while (distance > 0)
+        {
+            var target = exitLeg switch
+            {
+                0 => deskPoint.position + exitPoint.right * 1.55f + exitPoint.forward * .55f,
+                1 => exit + exitPoint.right * .73f - exitPoint.forward * 3.35f,
+                2 => exit - exitPoint.forward * 1.9f,
+                _ => exit
+            };
+            float length = Vector3.Distance(child.position, target);
+            child.position = Vector3.MoveTowards(child.position, target, distance);
+            if (distance < length) return;
+            if (exitLeg == 3)
+            {
+                FinishVisit();
+                return;
+            }
+            distance -= length;
+            exitLeg++;
+        }
+    }
 
     void Update()
     {
         if (Paused) return;
+        FeedbackTime = Mathf.Max(0, FeedbackTime - Time.unscaledDeltaTime);
         Tick(Time.unscaledDeltaTime);
         AdvanceRoom(Time.unscaledDeltaTime);
         crowd?.Fade(State==Phase.Done?0:Clock.Intensity,Time.unscaledDeltaTime);
-        if(State==Phase.Done && !loadingFinale && Clock.Lost){
-            player.EndShift();
-            loadingFinale=true;
-            DayFinale.CompletedDay=Today;
-            ScoreDay();
-            UnityEngine.SceneManagement.SceneManager.LoadScene("Finale");
-        }
     }
 
     public void Tick(float dt)
@@ -90,19 +123,17 @@ public class VisitQueue : MonoBehaviour
             FinishVisit();
             return;
         }
-        for (int i = Index; i < children.Length; i++)
+        if (leaving)
         {
-            Vector3 goal = leaving && i == Index ? exitPoint.position :
-                deskPoint.position + deskPoint.forward * ((i - Index) * queueSpacing);
-            children[i].position = Vector3.MoveTowards(children[i].position, goal, speed * dt);
-        }
-        if (!leaving)
-        {
-            if (children[Index].position == deskPoint.position) State = Phase.Checking;
+            WalkBack(children[Index], speed * dt);
             return;
         }
-        if (children[Index].position != exitPoint.position) return;
-        FinishVisit();
+        for (int i = Index; i < children.Length; i++)
+        {
+            Vector3 goal = deskPoint.position + deskPoint.forward * ((i - Index) * queueSpacing);
+            children[i].position = Vector3.MoveTowards(children[i].position, goal, speed * dt);
+        }
+        if (children[Index].position == deskPoint.position) State = Phase.Checking;
     }
 
     void FinishVisit()
@@ -127,7 +158,6 @@ public class VisitQueue : MonoBehaviour
     bool retry;
     readonly System.Collections.Generic.List<bool> decisions=new System.Collections.Generic.List<bool>();
     [Min(0)] public int allowedErrors=2;
-    bool loadingFinale;
     public void ScoreDay()
     {
         if(State!=Phase.Done) return;
@@ -212,7 +242,10 @@ public class VisitQueue : MonoBehaviour
         System.Array.Resize(ref ids,n+1);
         children[n]=child;
         ids[n]=id;
-        child.position=deskPoint.position+deskPoint.forward*Mathf.Max(3f, queueSpacing * (n - Index));
+        // Rejoin from behind the door, even if nobody else is waiting.
+        float lineLength = queueSpacing * (n - Index);
+        float doorDistance = Vector3.Distance(deskPoint.position, exitPoint.position);
+        child.position = exitPoint.position + exitPoint.forward * Mathf.Max(0, lineLength - doorDistance);
         child.gameObject.SetActive(true);
         retry=false;
     }
@@ -228,8 +261,25 @@ public class VisitQueue : MonoBehaviour
         var problems=day.Check(ids[Index]);
         var expected=day.Evaluate(ids[Index],problems);
         decisions.Add(choice==expected);
+        if (choice != expected)
+        {
+            int id = ids[Index];
+            var r = day.journal[id];
+            string action = expected switch
+            {
+                Admission.Decision.Return => "На исправление",
+                Admission.Decision.Reject => "Отказать",
+                _ => "Допустить"
+            };
+            int errors = decisions.FindAll(correct => !correct).Count;
+            FeedbackTime = 5f;
+            DecisionError?.Invoke($"Ошибка №{errors}  ·  {r.firstName} {r.surname}",
+                day.Explain(id, problems) + $"  Нужно было выбрать «{action}».",
+                choice == Admission.Decision.Admit);
+        }
         admitted=choice==Admission.Decision.Admit;
         retry=choice==Admission.Decision.Return;
+        exitLeg=0;
         Clock.Settle();
         State = Phase.Leaving;
     }

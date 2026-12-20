@@ -24,7 +24,11 @@ public sealed class MainMenu : MenuWithSettings
         if (surprise) surprise.SetActive(false);
     }
 
-    void Start() => EventSystem.current.SetSelectedGameObject(play.gameObject);
+    void Start()
+    {
+        PlayMusic("MenuMusic");
+        EventSystem.current.SetSelectedGameObject(play.gameObject);
+    }
 
     void Update()
     {

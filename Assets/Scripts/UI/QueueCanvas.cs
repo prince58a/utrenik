@@ -59,8 +59,68 @@ public sealed class QueueCanvas : MonoBehaviour
     bool lastAtDesk, lastPaused;
     string deskKeys, lookKeys, seatKeys;
 
+    CanvasGroup notice;
+    TMP_Text errorTitle, errorReason;
+    AudioSource errorSound;
+
+    void OnDestroy()
+    {
+        if (queue) queue.DecisionError -= ShowError;
+    }
+
+    void ShowError(string title, string reason, bool wrongAdmission)
+    {
+        if (!notice)
+        {
+            var panel = new GameObject("Ошибка проверки", typeof(RectTransform), typeof(Image), typeof(CanvasGroup));
+            var rect = (RectTransform)panel.transform;
+            rect.SetParent(transform, false);
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, 1);
+            rect.anchoredPosition = new Vector2(0,-18);
+            var bg = panel.GetComponent<Image>();
+            bg.color = new Color(.23f,.045f,.065f,.97f);
+            bg.raycastTarget = false;
+            notice = panel.GetComponent<CanvasGroup>();
+            notice.blocksRaycasts = notice.interactable = false;
+
+            TMP_Text Label(string label, float top, float size, Color color)
+            {
+                var text = new GameObject(label, typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
+                var t = text.rectTransform;
+                t.SetParent(rect,false);
+                t.anchorMin = new Vector2(0,1);
+                t.anchorMax = new Vector2(1,1);
+                t.pivot = new Vector2(.5f,1);
+                t.anchoredPosition = new Vector2(0,-top);
+                t.sizeDelta = new Vector2(-42, size+10);
+                text.font = status.font;
+                text.fontSize = size;
+                text.color = color;
+                text.alignment = TextAlignmentOptions.Center;
+                text.richText = false;
+                text.raycastTarget = false;
+                return text;
+            }
+            errorTitle = Label("Решение",10,27,new Color(1,.78f,.51f));
+            errorTitle.fontStyle = FontStyles.Bold;
+            errorReason = Label("Причина",48,24,Color.white);
+            errorSound = gameObject.AddComponent<AudioSource>();
+            errorSound.playOnAwake = false;
+            errorSound.clip = Resources.Load<AudioClip>("AdmissionError");
+        }
+        float width = Mathf.Min(820, ((RectTransform)transform).rect.width*.78f);
+        float height = Mathf.Ceil(errorReason.GetPreferredValues(reason,width-42,Mathf.Infinity).y)+6;
+        ((RectTransform)notice.transform).sizeDelta = new Vector2(width, height+62);
+        errorReason.rectTransform.sizeDelta = new Vector2(-42,height);
+        errorTitle.text = title;
+        errorReason.text = reason;
+        notice.alpha = 1;
+        if (wrongAdmission && errorSound.clip) errorSound.Play();
+    }
+
     void Awake()
     {
+        queue.DecisionError += ShowError;
         // The editor preview stays hidden until the first unpaused refresh.
         desk.SetActive(false);
         controls.SetActive(false);
@@ -202,6 +262,7 @@ public sealed class QueueCanvas : MonoBehaviour
 
     void LateUpdate()
     {
+        if (notice) notice.alpha = queue.Paused ? 0 : Mathf.Clamp01(queue.FeedbackTime * 4);
         if (!queue || queue.Paused || queue.Day == null) return;
         fade.gameObject.SetActive(queue.Transitioning);
         if (queue.Transitioning) fade.canvasRenderer.SetAlpha(queue.Fade);

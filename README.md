@@ -7,10 +7,10 @@
 ## Запуск
 
 1. Откройте корень проекта в Unity Hub. Версия редактора указана в [ProjectVersion.txt](ProjectSettings/ProjectVersion.txt).
-2. Откройте [MainMenu.unity](Assets/Scenes/MainMenu.unity), нажмите Play и выберите «Играть». В редакторе «Выход» останавливает Play Mode.
+2. Нажмите Play из любой сцены и выберите «Играть». В редакторе «Выход» останавливает Play Mode.
 3. Вступление можно пропустить по Esc. Пролистайте четыре страницы гайда и нажмите «Начать». Дождитесь, пока ребёнок подойдёт к столу.
 
-Для отладки можно открыть [Queue.unity](Assets/Scenes/Queue.unity) напрямую. Вступление и гайд отключаются отдельно в `Очередь → VisitQueue → Show Opening` и `Canvas → PauseMenu → Show Guide On Start`. Перед коммитом верните исходные значения.
+Для отладки измените настройки в [Queue.unity](Assets/Scenes/Queue.unity) и сохраните сцену перед запуском через меню. Вступление и гайд отключаются отдельно в `Очередь → VisitQueue → Show Opening` и `Canvas → PauseMenu → Show Guide On Start`. Перед коммитом верните исходные значения.
 
 ## Что изменилось в игре
 

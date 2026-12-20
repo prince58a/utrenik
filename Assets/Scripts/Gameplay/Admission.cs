@@ -81,6 +81,48 @@ public class Admission
         }
     }
 
+    // Capture the reasons before a return visit can change the child's state.
+    public string Explain(int id, Issue issues)
+    {
+        var r = journal[id];
+        var v = visitors[id];
+        var reasons = new System.Collections.Generic.List<string>();
+        bool Has(Issue issue) => (issues & issue) != 0;
+        if (issues == Issue.Нет) return "Все проверки пройдены.";
+        if (Has(Issue.Имя)) reasons.Add("Имя или фамилия не совпадает с журналом");
+        if (Has(Issue.Возраст)) reasons.Add($"Возраст в карточке {v.card.age}, в журнале {r.age}");
+        if (Has(Issue.Группа)) reasons.Add(v.card.group != r.group
+            ? $"Группа в карточке «{v.card.group}», в журнале «{r.group}»"
+            : $"Группа «{r.group}» сегодня не допущена");
+        if (Has(Issue.Внешность)) reasons.Add("Внешность или фото не совпадает с журналом");
+        if (Has(Issue.Костюм))
+        {
+            var missing = Required(r.costume) & ~v.parts;
+            if (v.outfit != r.costume || v.card.costume != r.costume)
+                reasons.Add($"Костюм не совпадает с журналом, нужен «{r.costume}»");
+            else if (missing != Parts.Нет)
+                reasons.Add($"Не хватает деталей костюма «{r.costume}» — {missing}");
+            else reasons.Add($"Ошибка в костюме «{r.costume}»");
+        }
+        if (Has(Issue.Хвост) && (!Has(Issue.Костюм) || (Required(r.costume) & Parts.Хвост)==0))
+            reasons.Add("Нет обязательного хвоста");
+        if (Has(Issue.Обувь)) reasons.Add("Уличная обувь, сменки с собой нет");
+        if (Has(Issue.Стих)) reasons.Add($"Стих «{v.spokenTitle}» вместо «{r.poem}»");
+        if (Has(Issue.Карманы))
+        {
+            void CheckPocket(PocketItem[] items, string side)
+            {
+                foreach (var item in items)
+                    if (v.IsForbidden(item, forbidden, permissions))
+                        reasons.Add($"В {side} кармане запрещённый предмет — " +
+                            (item == PocketItem.ИгрушечнаяСабля ? "игрушечная сабля" : item.ToString().ToLowerInvariant()));
+            }
+            CheckPocket(v.left,"левом");
+            CheckPocket(v.right,"правом");
+        }
+        return string.Join(". ",reasons)+".";
+    }
+
     public void Repair(int i)
     {
         var v=visitors[i];

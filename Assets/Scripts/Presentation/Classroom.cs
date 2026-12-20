@@ -3,6 +3,20 @@ using UnityEngine;
 public sealed class Classroom : MonoBehaviour
 {
     public Transform viewPoint;
+    public HallTelevision television;
+    [Tooltip("Плачущие дети по номеру спрайта костюма. Пустой слот сохраняет исходный вид.")]
+    public Sprite[] cryingFaces;
+
+    public Sprite CryingFace(Sprite original)
+    {
+        string label = original.name;
+        int split = label.LastIndexOf('_');
+        if (split >= 0 && int.TryParse(label.Substring(split+1),out int index) &&
+            index >= 0 && index < cryingFaces.Length && cryingFaces[index])
+            return cryingFaces[index];
+        return original;
+    }
+
     [Tooltip("Спрайты в порядке заполнения зала. Перемещайте их родительские объекты.")]
     public SpriteRenderer[] places;
     [Tooltip("Точка за дверью в локальных координатах зала.")]

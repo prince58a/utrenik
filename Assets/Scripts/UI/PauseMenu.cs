@@ -53,6 +53,7 @@ public sealed class PauseMenu : MenuWithSettings
         if (firstFrame)
         {
             firstFrame = false;
+            PlayMusic("QueueMusic");
             if (showGuideOnStart && guide.pages.Length > 0)
             {
                 Pause();
